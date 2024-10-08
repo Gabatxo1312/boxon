@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Boxons-2",
-    "slug": "Boxons-2",
+    "name": "Boxons",
+    "slug": "Boxons",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

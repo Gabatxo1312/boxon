@@ -1,5 +1,5 @@
 {
-  "name": "boxons-2",
+  "name": "boxons",
   "main": "expo-router/entry",
   "version": "1.0.0",
   "scripts": {
@@ -12,6 +12,7 @@
   "jest": {
     "preset": "jest-expo"
   },
+  "overrides": { "babel-plugin-react-compiler": "0.0.0-experimental-734b737-20241003" },
   "dependencies": {
     "@expo/vector-icons": "^14.0.2",
     "@react-navigation/native": "^6.0.2",
