@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useRoute } from '@react-navigation/native';
+import { useRoute, useNavigation } from '@react-navigation/native';
 
 import { View } from '@/components/shared/Themed';
 import styled from '@emotion/native';
@@ -8,6 +8,7 @@ import FinishContent from '@/components/useCases/timer/view/FinishContent';
 import { TimerBgColor } from '@/components/useCases/timer/business/type';
 import { Audio } from 'expo-av';
 import { Sound } from 'expo-av/build/Audio';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 
 interface TimerProps {
   reps: number;
@@ -16,9 +17,10 @@ interface TimerProps {
 }
 
 export default function Timer() {
+  const navigation = useNavigation();
   const route = useRoute();
-  const { reps, restTime, workTime } = route.params as TimerProps;
 
+  const { reps, restTime, workTime } = route.params as TimerProps;
   const [currentRep, setCurrentRep] = useState<number>(0);
   const [timeLeft, setTimeLeft] = useState<number>(0);
   const [isWorkPhase, setIsWorkPhase] = useState<boolean>(true);
@@ -27,8 +29,19 @@ export default function Timer() {
   const [sound, setSound] = useState<Sound>();
 
   useEffect(() => {
+    configureAudio();
     handleStart();
+    activateKeepAwakeAsync();
   }, []);
+
+  // when the user exits the screen, desactivate the keepAwake
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('beforeRemove', (_) => {
+      deactivateKeepAwake();
+    });
+
+    return unsubscribe;
+  }, [navigation]);
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -53,6 +66,7 @@ export default function Timer() {
         }
       } else {
         // Done
+        playSound();
         setIsRunning(false);
         setIsFinish(true);
       }
@@ -78,10 +92,6 @@ export default function Timer() {
       playThroughEarpieceAndroid: false,
     });
   }
-
-  useEffect(() => {
-    configureAudio();
-  }, []);
 
   async function playSound() {
     const { sound } = await Audio.Sound.createAsync(require('../assets/audios/boxingBell.mp3'));
