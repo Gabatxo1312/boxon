@@ -11,8 +11,11 @@ import { VerticalSpacer } from '@/components/shared/Spacers';
 import { TimerPickerModal } from 'react-native-timer-picker';
 import Button from '@/components/shared/Button';
 import NumberSelector from '@/components/shared/NumberSelector';
+import { i18n } from '@/app/i18n/i18n';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Timer'>;
+
+const t = i18n.scoped('dashboard');
 
 export default function Dashboard() {
   const navigation = useNavigation<NavigationProp>();
@@ -27,21 +30,21 @@ export default function Dashboard() {
 
   return (
     <Container>
-      <Title>Boxons</Title>
+      <Title>{i18n.t('appTitle')}</Title>
 
       <VerticalSpacer heightUnits={8} />
 
       <CardContainer>
         <Card backgroundColor="black">
           <CardTextContainer>
-            <CustomText>Reps.</CustomText>
+            <CustomText>{t('repetition')}</CustomText>
             <NumberSelector reps={reps} setReps={setReps} />
           </CardTextContainer>
         </Card>
 
         <Card backgroundColor="red" onPress={() => setShowWorkTimePicker(true)}>
           <CardTextContainer>
-            <CustomText>Fight</CustomText>
+            <CustomText>{t('fight')}</CustomText>
             <CustomText>{formatTime(workTime)}</CustomText>
           </CardTextContainer>
         </Card>
@@ -54,7 +57,7 @@ export default function Dashboard() {
             setWorkTime(pickedDuration.minutes * 60 + pickedDuration.seconds);
             setShowWorkTimePicker(false);
           }}
-          modalTitle="Set Round Time"
+          modalTitle={t('setWorkTime')}
           onCancel={() => setShowWorkTimePicker(false)}
           closeOnOverlayPress
           styles={{
@@ -67,7 +70,7 @@ export default function Dashboard() {
 
         <Card backgroundColor="green" onPress={() => setShowRestTimePicker(true)}>
           <CardTextContainer>
-            <CustomText>Repos</CustomText>
+            <CustomText>{t('rest')}</CustomText>
             <CustomText>{formatTime(restTime)}</CustomText>
           </CardTextContainer>
         </Card>
@@ -80,7 +83,7 @@ export default function Dashboard() {
             setRestTime(pickedDuration.minutes * 60 + pickedDuration.seconds);
             setShowRestTimePicker(false);
           }}
-          modalTitle="Set Rest Time"
+          modalTitle={t('setRestTime')}
           onCancel={() => setShowRestTimePicker(false)}
           closeOnOverlayPress
           styles={{
@@ -93,15 +96,15 @@ export default function Dashboard() {
       </CardContainer>
 
       <VerticalSpacer heightUnits={5} />
-      <Text>Temps total de travail : {totalWorkTime}</Text>
+      <Text>{t('totalTime')}: {totalWorkTime}</Text>
 
       <VerticalSpacer heightUnits={5} />
 
-      <Button label="Commencer" onPress={() => navigation.navigate('Timer', { reps, restTime, workTime})} />
+      <Button label={t('begin')} onPress={() => navigation.navigate('Timer', { reps, restTime, workTime})} />
 
       <VerticalSpacer heightUnits={5} />
 
-      <Button label="Préférences" onPress={() => navigation.navigate('Settings')} />
+      <Button label={t('settings')} onPress={() => navigation.navigate('Settings')} />
     </Container>
   );
 }

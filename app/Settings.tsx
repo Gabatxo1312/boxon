@@ -1,20 +1,25 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 
 import { Text } from '@/components/shared/Themed';
 import styled from '@emotion/native';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList } from '@/app/RootStackParamList';
 import { loadUserSettings, saveUserSettings } from '@/components/shared/business/AsyncStorage';
 import { Switch } from 'react-native';
+import { i18n } from './i18n/i18n';
+import { LanguageContext } from '@/app/shared/providers/LanguageProvider';
+import DropDownPicker from "react-native-dropdown-picker";
 import { VerticalSpacer } from '@/components/shared/Spacers';
-import Button from '@/components/shared/Button';
 
-type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Dashboard'>;
+const t = i18n.scoped('settings');
 
 export default function Dashboard() {
-  const navigation = useNavigation<NavigationProp>();
   const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
+  const { userChangeLanguage } = useContext(LanguageContext)
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const [languageValue, setLanguageValue] = useState(i18n.localI18n.locale);
+  const [language, setLanguage] = useState([
+    { label: t('french'), value: "fr" },
+    { label: t('english'), value: "en" },
+  ]);
 
   useEffect(() => {
     const init = async () => {
@@ -40,18 +45,32 @@ export default function Dashboard() {
 
   return (
     <Container>
-      <Title>Preferences</Title>
-
-      <Button label="Retour" onPress={() => navigation.navigate('Dashboard')} />
-
-      <VerticalSpacer heightUnits={8} />
-
       <Row>
-        <Text>Son activé ?</Text>
+        <Text>{t('soundActivate')}</Text>
 
         <Switch
           onValueChange={() => setSoundEnabled(previousState => !previousState)}
           value={soundEnabled}
+        />
+      </Row>
+
+      <VerticalSpacer heightUnits={5} />
+
+      <Text>{t('language')}</Text>
+      <VerticalSpacer heightUnits={2} />
+      <Row>
+        <DropDownPicker
+          open={languageOpen}
+          value={languageValue}
+          items={language}
+          setOpen={setLanguageOpen}
+          setValue={setLanguageValue}
+          setItems={setLanguage}
+          placeholder={languageValue ?? ''}
+          onChangeValue={(value: any) => {
+            const formattedValue = value === 'fr' ? 'fr' : 'en'
+            userChangeLanguage(formattedValue)
+          }}
         />
       </Row>
     </Container>
