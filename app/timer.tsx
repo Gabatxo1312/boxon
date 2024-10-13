@@ -6,6 +6,8 @@ import styled from '@emotion/native';
 import TimerContent from '@/components/useCases/timer/view/TimerContent';
 import FinishContent from '@/components/useCases/timer/view/FinishContent';
 import { TimerBgColor } from '@/components/useCases/timer/business/type';
+import { Audio } from 'expo-av';
+import { Sound } from 'expo-av/build/Audio';
 
 interface TimerProps {
   reps: number;
@@ -22,6 +24,7 @@ export default function Timer() {
   const [isWorkPhase, setIsWorkPhase] = useState<boolean>(true);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [isFinish, setIsFinish] = useState<boolean>(false);
+  const [sound, setSound] = useState<Sound>();
 
   useEffect(() => {
     handleStart();
@@ -38,10 +41,12 @@ export default function Timer() {
       if (currentRep < reps) {
         if (isWorkPhase) {
           // If the work phase is over, move on to the rest phase
+          playSound()
           setIsWorkPhase(false);
           setTimeLeft(restTime);
         } else {
           // If the rest phase is complete, move on to the next work phase
+          playSound()
           setIsWorkPhase(true);
           setTimeLeft(workTime);
           setCurrentRep(currentRep + 1);
@@ -63,6 +68,35 @@ export default function Timer() {
     setIsRunning(true);
     setIsFinish(false);
   };
+
+  async function configureAudio() {
+    await Audio.setAudioModeAsync({
+      allowsRecordingIOS: false,
+      staysActiveInBackground: false,
+      playsInSilentModeIOS: true,
+      shouldDuckAndroid: true,
+      playThroughEarpieceAndroid: false,
+    });
+  }
+
+  useEffect(() => {
+    configureAudio();
+  }, []);
+
+  async function playSound() {
+    const { sound } = await Audio.Sound.createAsync(require('../assets/audios/boxingBell.mp3'));
+    setSound(sound);
+
+    await sound.playAsync();
+  }
+
+  useEffect(() => {
+    return sound
+      ? () => {
+          sound.unloadAsync();
+        }
+      : undefined;
+  }, [sound]);
 
   const handleContine = () => {
     setIsRunning(true);
