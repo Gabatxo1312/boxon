@@ -1,0 +1,107 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`[Component] NumberSelect renders correctly 1`] = `
+<View
+  style={
+    [
+      {
+        "backgroundColor": "#fff",
+      },
+      [
+        {
+          "backgroundColor": "black",
+          "flexDirection": "row",
+        },
+        undefined,
+      ],
+    ]
+  }
+>
+  <Text
+    onPress={[Function]}
+    style={
+      [
+        {
+          "color": "#000",
+        },
+        [
+          {
+            "color": "#FFFFFF",
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "textAlign": "center",
+          },
+          undefined,
+        ],
+      ]
+    }
+  >
+    -
+  </Text>
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "width": 20,
+        },
+        undefined,
+      ]
+    }
+    widthUnits={5}
+  />
+  <Text
+    style={
+      [
+        {
+          "color": "#000",
+        },
+        [
+          {
+            "color": "#FFFFFF",
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "textAlign": "center",
+          },
+          undefined,
+        ],
+      ]
+    }
+  >
+    5
+  </Text>
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "width": 20,
+        },
+        undefined,
+      ]
+    }
+    widthUnits={5}
+  />
+  <Text
+    onPress={[Function]}
+    style={
+      [
+        {
+          "color": "#000",
+        },
+        [
+          {
+            "color": "#FFFFFF",
+            "fontSize": 20,
+            "fontWeight": "bold",
+            "textAlign": "center",
+          },
+          undefined,
+        ],
+      ]
+    }
+  >
+    +
+  </Text>
+</View>
+`;
