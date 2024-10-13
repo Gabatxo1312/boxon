@@ -9,6 +9,7 @@ import { TimerBgColor } from '@/components/useCases/timer/business/type';
 import { Audio } from 'expo-av';
 import { Sound } from 'expo-av/build/Audio';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
+import { loadUserSettings } from '@/components/shared/business/AsyncStorage';
 
 interface TimerProps {
   reps: number;
@@ -27,11 +28,23 @@ export default function Timer() {
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [isFinish, setIsFinish] = useState<boolean>(false);
   const [sound, setSound] = useState<Sound>();
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   useEffect(() => {
-    configureAudio();
-    handleStart();
-    activateKeepAwakeAsync();
+    const init = async () => {
+      try {
+        const soundEnabledLocal = await loadUserSettings('soundEnabled');
+        setSoundEnabled(Boolean(Number(soundEnabledLocal)));
+
+        if (soundEnabled) await configureAudio();
+        handleStart();
+        await activateKeepAwakeAsync();
+      } catch (error) {
+        throw new Error('Erreur lors du chargement des paramètres utilisateur');
+      }
+    };
+
+    init();
   }, []);
 
   // when the user exits the screen, desactivate the keepAwake
@@ -94,6 +107,8 @@ export default function Timer() {
   }
 
   async function playSound() {
+    if (!soundEnabled) return;
+
     const { sound } = await Audio.Sound.createAsync(require('../assets/audios/boxingBell.mp3'));
     setSound(sound);
 

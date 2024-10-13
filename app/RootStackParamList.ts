@@ -1,4 +1,5 @@
 export type RootStackParamList = {
-  dashboard: undefined;
-  timer: { reps: number, restTime: number, workTime: number};
+  Dashboard: undefined;
+  Timer: { reps: number, restTime: number, workTime: number};
+  Settings: undefined;
 };

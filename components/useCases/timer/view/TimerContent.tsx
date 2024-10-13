@@ -19,7 +19,7 @@ interface TimerContentProps {
   bgColor: TimerBgColor;
 }
 
-type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'dashboard'>;
+type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Dashboard'>;
 
 export default function TimerContent({
   isWorkPhase,
@@ -58,7 +58,7 @@ export default function TimerContent({
 
         <VerticalSpacer heightUnits={3} />
 
-        <Button label="Retour" onPress={() => navigation.navigate('dashboard')} />
+        <Button label="Retour" onPress={() => navigation.navigate('Dashboard')} />
       </ButtonContainer>
     </>
   );

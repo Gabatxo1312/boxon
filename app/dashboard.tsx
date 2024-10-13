@@ -12,7 +12,7 @@ import { TimerPickerModal } from 'react-native-timer-picker';
 import Button from '@/components/shared/Button';
 import NumberSelector from '@/components/shared/NumberSelector';
 
-type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'timer'>;
+type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Timer'>;
 
 export default function Dashboard() {
   const navigation = useNavigation<NavigationProp>();
@@ -97,7 +97,11 @@ export default function Dashboard() {
 
       <VerticalSpacer heightUnits={5} />
 
-      <Button label="Commencer" onPress={() => navigation.navigate('timer', { reps, restTime, workTime})} />
+      <Button label="Commencer" onPress={() => navigation.navigate('Timer', { reps, restTime, workTime})} />
+
+      <VerticalSpacer heightUnits={5} />
+
+      <Button label="Préférences" onPress={() => navigation.navigate('Settings')} />
     </Container>
   );
 }
