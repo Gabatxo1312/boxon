@@ -7,6 +7,7 @@ import { TimerBgColor } from '@/components/useCases/timer/business/type';
 import { useNavigation } from 'expo-router';
 import { NativeStackNavigationProp } from 'react-native-screens/lib/typescript/native-stack/types';
 import { RootStackParamList } from '@/app/RootStackParamList';
+import { i18n } from '@/app/i18n/i18n';
 
 interface TimerContentProps {
   isWorkPhase: boolean;
@@ -20,6 +21,8 @@ interface TimerContentProps {
 }
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Dashboard'>;
+
+const t = i18n.scoped('timer.timerContent');
 
 export default function TimerContent({
   isWorkPhase,
@@ -35,7 +38,7 @@ export default function TimerContent({
 
   return (
     <>
-      <Title>{isWorkPhase ? 'Fight' : 'Repos'}</Title>
+      <Title>{isWorkPhase ? t('fight') : t('rest')}</Title>
 
       <VerticalSpacer heightUnits={8} />
 
@@ -51,14 +54,14 @@ export default function TimerContent({
 
       <ButtonContainer bgColor={bgColor}>
         {isRunning ? (
-          <Button label="Stop" onPress={handleStop} />
+          <Button label={t('stop')} onPress={handleStop} />
         ) : (
-          <Button label="Start" onPress={handleContine} />
+          <Button label={t('start')} onPress={handleContine} />
         )}
 
         <VerticalSpacer heightUnits={3} />
 
-        <Button label="Retour" onPress={() => navigation.navigate('Dashboard')} />
+        <Button label={i18n.t('back')} onPress={() => navigation.navigate('Dashboard')} />
       </ButtonContainer>
     </>
   );

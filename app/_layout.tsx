@@ -6,6 +6,8 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
+import { i18n } from './i18n/i18n';
+import { LanguageProvider } from '@/app/shared/providers/LanguageProvider';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -46,12 +48,14 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   return (
-    <ThemeProvider theme={theme}>
-      <Stack initialRouteName="Dashboard">
-        <Stack.Screen name="Dashboard" options={{ headerShown: false }} />
-        <Stack.Screen name="Timer" options={{ headerShown: false }} />
-        <Stack.Screen name="Setting" options={{ headerShown: false }} />
-      </Stack>
-    </ThemeProvider>
+    <LanguageProvider>
+      <ThemeProvider theme={theme}>
+        <Stack initialRouteName="Dashboard">
+          <Stack.Screen name="Dashboard" options={{ headerShown: false }} />
+          <Stack.Screen name="Timer" options={{ headerShown: false }} />
+          <Stack.Screen name="Settings" options={{ headerShown: true, title: i18n.t('settings.title') }} />
+        </Stack>
+      </ThemeProvider>
+    </LanguageProvider>
   );
 }
