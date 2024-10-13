@@ -2,7 +2,7 @@
 
 ## Roadmap
 
-- [] Create a simple timer (number of repetitions, rest, and exercise) with simple sound design. Button Skip Last reps
+- [x] Create a simple timer (number of repetitions, rest, and exercise) with simple sound design.
 - [] Configure your own sounds
 - [] Be able to create exercise presets with a name
 - [] Have a history in the form of a list or diary
