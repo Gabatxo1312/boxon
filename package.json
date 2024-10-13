@@ -47,7 +47,8 @@
     "react-native-screens": "3.31.1",
     "react-native-timer-picker": "^1.10.3",
     "react-native-web": "~0.19.10",
-    "expo-av": "~14.0.7"
+    "expo-av": "~14.0.7",
+    "expo-keep-awake": "~13.0.2"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
