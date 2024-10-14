@@ -24,6 +24,8 @@ export const fr = {
       rest: 'Repos',
       stop: 'Arrêter',
       start: 'Commencer',
+      prev: 'Précédent',
+      next: 'Suivant',
     },
     finishContent: {
       finish: 'Terminé',

@@ -2,7 +2,7 @@ import { Text, View } from '@/components/shared/Themed';
 import styled from '@emotion/native';
 import { formatTime } from '@/components/shared/business/timeHelpers';
 import Button from '@/components/shared/Button';
-import { VerticalSpacer } from '@/components/shared/Spacers';
+import { ElasticSpacer, HorizontalSpacer, VerticalSpacer } from '@/components/shared/Spacers';
 import { TimerBgColor } from '@/components/useCases/timer/business/type';
 import { useNavigation } from 'expo-router';
 import { NativeStackNavigationProp } from 'react-native-screens/lib/typescript/native-stack/types';
@@ -17,6 +17,8 @@ interface TimerContentProps {
   isRunning: boolean;
   handleStop: () => void;
   handleContine: () => void;
+  nextRep: () => void;
+  previousRep: () => void;
   bgColor: TimerBgColor;
 }
 
@@ -32,6 +34,8 @@ export default function TimerContent({
   isRunning,
   handleStop,
   handleContine,
+  nextRep,
+  previousRep,
   bgColor,
 }: TimerContentProps ) {
   const navigation = useNavigation<NavigationProp>();
@@ -53,22 +57,32 @@ export default function TimerContent({
       <VerticalSpacer heightUnits={8} />
 
       <ButtonContainer bgColor={bgColor}>
+        <Button label={t('prev')} onPress={previousRep} />
+
+        <ElasticSpacer />
+
         {isRunning ? (
           <Button label={t('stop')} onPress={handleStop} />
         ) : (
           <Button label={t('start')} onPress={handleContine} />
         )}
 
-        <VerticalSpacer heightUnits={3} />
+        <ElasticSpacer />
 
-        <Button label={i18n.t('back')} onPress={() => navigation.navigate('Dashboard')} />
+        <Button label={t('next')} onPress={nextRep} />
       </ButtonContainer>
+
+      <VerticalSpacer heightUnits={4} />
+
+      <Button label={i18n.t('back')} onPress={() => navigation.navigate('Dashboard')} />
     </>
   );
 }
 
 const ButtonContainer = styled(View)<{ bgColor: TimerBgColor }>(({ theme, bgColor }) => ({
-  backgroundColor: theme.colors[bgColor]
+  backgroundColor: theme.colors[bgColor],
+  flexDirection: 'row',
+  justifyContent: 'space-between',
 }));
 
 const Title = styled(Text)(({ theme }) => ({

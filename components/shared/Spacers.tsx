@@ -14,3 +14,7 @@ export const VerticalSpacer = styled(Spacer)<{ heightUnits: number }>(({ theme, 
 export const HorizontalSpacer = styled(Spacer)<{ widthUnits: number }>(({ theme, widthUnits }) => ({
   width: theme.layout.gridUnit * widthUnits,
 }));
+
+export const ElasticSpacer = styled(Spacer)({
+  flexGrow: 1,
+});
