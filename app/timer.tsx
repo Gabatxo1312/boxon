@@ -123,6 +123,35 @@ export default function Timer() {
       : undefined;
   }, [sound]);
 
+  const nextRep = () => {
+    if (currentRep < reps) {
+      if (isWorkPhase) {
+        setIsWorkPhase(false);
+        setTimeLeft(restTime);
+      } else {
+        setIsWorkPhase(true);
+        setTimeLeft(workTime);
+        setCurrentRep((prevRep) => prevRep + 1);
+      }
+    } else {
+      setIsFinish(true);
+      setIsRunning(false);
+    }
+  };
+
+  const previousRep = () => {
+    if (isWorkPhase) {
+      if (currentRep > 1) {
+        setIsWorkPhase(false);
+        setTimeLeft(restTime);
+        setCurrentRep((prevRep) => prevRep - 1);
+      }
+    } else {
+      setIsWorkPhase(true);
+      setTimeLeft(workTime);
+    }
+  };
+
   const handleContine = () => {
     setIsRunning(true);
   };
@@ -152,6 +181,8 @@ export default function Timer() {
           bgColor={renderBgColor()}
           currentRep={currentRep}
           isRunning={isRunning}
+          nextRep={nextRep}
+          previousRep={previousRep}
           handleStop={handleStop}
           handleContine={handleContine}
         />
