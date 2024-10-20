@@ -10,6 +10,7 @@ import { Audio } from 'expo-av';
 import { Sound } from 'expo-av/build/Audio';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { loadUserSettings } from '@/components/shared/business/AsyncStorage';
+import BackgroundTimer from 'react-native-background-timer';
 
 interface TimerProps {
   reps: number;
@@ -57,36 +58,24 @@ export default function Timer() {
   }, [navigation]);
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
+    let timerId: number | null = null;
 
     if (isRunning && timeLeft > 0) {
-      timer = setTimeout(() => {
-        setTimeLeft(timeLeft - 1);
-      }, 1000);
+      // Utilisation de BackgroundTimer pour gérer le timer même en arrière-plan
+      timerId = BackgroundTimer.setInterval(() => {
+        setTimeLeft((prevTime) => prevTime - 1);
+      }, 1000); // Timer d'une seconde
     } else if (isRunning && timeLeft === 0) {
-      if (currentRep < reps) {
-        if (isWorkPhase) {
-          // If the work phase is over, move on to the rest phase
-          playSound()
-          setIsWorkPhase(false);
-          setTimeLeft(restTime);
-        } else {
-          // If the rest phase is complete, move on to the next work phase
-          playSound()
-          setIsWorkPhase(true);
-          setTimeLeft(workTime);
-          setCurrentRep(currentRep + 1);
-        }
-      } else {
-        // Done
-        playSound();
-        setIsRunning(false);
-        setIsFinish(true);
-      }
+      nextRep();  // Passe à la répétition suivante
     }
 
-    return () => clearTimeout(timer);
-  }, [isRunning, timeLeft, currentRep, isWorkPhase, reps, workTime, restTime]);
+    return () => {
+      // Nettoyage du timer lorsqu'il est arrêté ou que le composant est démonté
+      if (timerId !== null) {
+        BackgroundTimer.clearInterval(timerId);
+      }
+    };
+  }, [isRunning, timeLeft]);
 
   const handleStart = () => {
     setCurrentRep(1);
@@ -126,14 +115,17 @@ export default function Timer() {
   const nextRep = () => {
     if (currentRep < reps) {
       if (isWorkPhase) {
+        playSound();
         setIsWorkPhase(false);
         setTimeLeft(restTime);
       } else {
+        playSound();
         setIsWorkPhase(true);
         setTimeLeft(workTime);
         setCurrentRep((prevRep) => prevRep + 1);
       }
     } else {
+      playSound();
       setIsFinish(true);
       setIsRunning(false);
     }
