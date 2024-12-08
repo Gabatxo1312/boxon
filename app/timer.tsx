@@ -1,17 +1,16 @@
-import { useEffect, useState } from 'react';
-import { useRoute, useNavigation } from '@react-navigation/native';
+import { useEffect, useState } from "react";
+import { useRoute, useNavigation } from "@react-navigation/native";
 
-import { View } from '@/components/shared/Themed';
-import styled from '@emotion/native';
-import TimerContent from '@/components/useCases/timer/view/TimerContent';
-import FinishContent from '@/components/useCases/timer/view/FinishContent';
-import { TimerBgColor } from '@/components/useCases/timer/business/type';
-import { Audio } from 'expo-av';
-import { Sound } from 'expo-av/build/Audio';
-import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import { loadUserSettings } from '@/components/shared/business/AsyncStorage';
-import BackgroundTimer from 'react-native-background-timer';
-import { useAudio } from '@/components/useCases/timer/business/useAudio';
+import { View } from "@/components/shared/Themed";
+import styled from "@emotion/native";
+import TimerContent from "@/components/useCases/timer/view/TimerContent";
+import FinishContent from "@/components/useCases/timer/view/FinishContent";
+import { TimerBgColor } from "@/components/useCases/timer/business/type";
+import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
+import { loadUserSettings } from "@/components/shared/business/AsyncStorage";
+import BackgroundTimer from "react-native-background-timer";
+import { useAudio } from "@/components/useCases/timer/business/useAudio";
+import { useNotification } from "@/components/useCases/timer/business/useNotifications";
 
 interface TimerProps {
   reps: number;
@@ -30,18 +29,29 @@ export default function Timer() {
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [isFinish, setIsFinish] = useState<boolean>(false);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
-  const { playSound } = useAudio(require('../assets/audios/boxingBell.mp3'), soundEnabled);
+  const { playSound } = useAudio(
+    require("../assets/audios/boxingBell.mp3"),
+    soundEnabled,
+  );
+  const { updateNotification, cancelNotification } = useNotification(
+    "123456789",
+    {
+      channelId: "timer-channel",
+      channelName: "Timer Notification",
+      channelDescription: "Notifications pour le timer",
+    },
+  );
 
   useEffect(() => {
     const init = async () => {
       try {
-        const soundEnabledLocal = await loadUserSettings('soundEnabled');
+        const soundEnabledLocal = await loadUserSettings("soundEnabled");
         setSoundEnabled(Boolean(Number(soundEnabledLocal)));
 
         handleStart();
         await activateKeepAwakeAsync();
       } catch (error) {
-        throw new Error('Erreur lors du chargement des paramètres utilisateur');
+        throw new Error("Erreur lors du chargement des paramètres utilisateur");
       }
     };
 
@@ -50,7 +60,7 @@ export default function Timer() {
 
   // when the user exits the screen, desactivate the keepAwake
   useEffect(() => {
-    const unsubscribe = navigation.addListener('beforeRemove', (_) => {
+    const unsubscribe = navigation.addListener("beforeRemove", (_) => {
       deactivateKeepAwake();
     });
 
@@ -62,7 +72,12 @@ export default function Timer() {
 
     if (isRunning && timeLeft > 0) {
       timerId = BackgroundTimer.setInterval(() => {
-        setTimeLeft((prevTime) => prevTime - 1);
+        const newTime = timeLeft - 1;
+        setTimeLeft(newTime);
+        updateNotification(
+          "Timer en cours",
+          `Phase: ${isWorkPhase ? "Travail" : "Repos"}, Temps restant: ${newTime}s`,
+        );
       }, 1000);
     } else if (isRunning && timeLeft === 0) {
       nextRep();
@@ -81,6 +96,10 @@ export default function Timer() {
     setTimeLeft(workTime);
     setIsRunning(true);
     setIsFinish(false);
+    updateNotification(
+      "Timer en cours",
+      `Phase: ${isWorkPhase ? "Travail" : "Repos"}, Temps restant: ${timeLeft}s`,
+    );
   };
 
   const nextRep = () => {
@@ -99,6 +118,7 @@ export default function Timer() {
       playSound();
       setIsFinish(true);
       setIsRunning(false);
+      cancelNotification();
     }
   };
 
@@ -124,17 +144,15 @@ export default function Timer() {
   };
 
   const renderBgColor: () => TimerBgColor = () => {
-    if (isFinish) return 'black';
-    if (isWorkPhase) return 'red';
+    if (isFinish) return "black";
+    if (isWorkPhase) return "red";
 
-    return 'green';
-  }
+    return "green";
+  };
 
   return (
     <Container bgColor={renderBgColor()}>
-      {isFinish && (
-        <FinishContent handleStart={handleStart} />
-      )}
+      {isFinish && <FinishContent handleStart={handleStart} />}
 
       {!isFinish && (
         <TimerContent
@@ -154,9 +172,11 @@ export default function Timer() {
   );
 }
 
-const Container = styled(View)<{ bgColor: TimerBgColor }>(({ theme, bgColor }) => ({
-  flex: 1,
-  alignItems: 'center',
-  justifyContent: 'center',
-  backgroundColor: theme.colors[bgColor]
-}));
+const Container = styled(View)<{ bgColor: TimerBgColor }>(
+  ({ theme, bgColor }) => ({
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: theme.colors[bgColor],
+  }),
+);
