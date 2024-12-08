@@ -15,7 +15,8 @@ export default {
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.torpenn.boxons"
     },
     "android": {
       "adaptiveIcon": {
@@ -24,7 +25,8 @@ export default {
       },
       "package": "com.torpenn.boxons",
       "permissions": [
-        "FOREGROUND_SERVICE"
+        "FOREGROUND_SERVICE",
+        "RECEIVE_BOOT_COMPLETED"
       ]
     },
     "web": {
@@ -44,12 +46,12 @@ export default {
       },
       "eas": {
         "projectId": process.env.EXPO_EAS_PROJECT_ID
-      }
+      },
+      "appNameDevelopment": "Boxons Dev",
+      "appNameProduction": "Boxons"
     },
     "owner": "torpenn",
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "runtimeVersion": "1.0.0",
     "updates": {
       "url": process.env.EXPO_EAS_UPDATE_URL
     }
