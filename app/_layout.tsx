@@ -16,7 +16,7 @@ export {
 
 export const unstable_settings = {
   // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: 'Dashboard',
+  initialRouteName: '(tabs)',
 };
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
@@ -50,8 +50,8 @@ function RootLayoutNav() {
   return (
     <LanguageProvider>
       <ThemeProvider theme={theme}>
-        <Stack initialRouteName="Dashboard">
-          <Stack.Screen name="Dashboard" options={{ headerShown: false }} />
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="Timer" options={{ headerShown: false }} />
           <Stack.Screen name="Settings" options={{ headerShown: true, title: i18n.t('settings.title') }} />
         </Stack>
