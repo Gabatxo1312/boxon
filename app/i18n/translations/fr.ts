@@ -3,6 +3,7 @@ export const fr = {
   back: 'Retour',
   dashboard: {
     repetition: 'Reps.',
+    preparation: 'Préparation',
     fight: 'Temps du combat',
     rest: 'Repos',
     totalTime: 'Temps total',
@@ -10,6 +11,7 @@ export const fr = {
     settings: 'Paramètres',
     setWorkTime: 'Définir le temps de combat',
     setRestTime: 'Définir le temps de repos',
+    setPreparationTime: 'Définir le temps de préparation',
   },
   settings: {
     title: 'Paramètres',
@@ -21,6 +23,8 @@ export const fr = {
   timer: {
     timerContent: {
       fight: 'Combat',
+      preparation: 'Préparation',
+      preparationDescription: 'Commencez à vous préparer',
       rest: 'Repos',
       stop: 'Arrêter',
       start: 'Commencer',

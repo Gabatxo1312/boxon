@@ -29,6 +29,7 @@ export default function Timer() {
   const [isWorkPhase, setIsWorkPhase] = useState<boolean>(true);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [isFinish, setIsFinish] = useState<boolean>(false);
+  const [isPreparationPhase, setIsPreparationPhase] = useState<boolean>(false);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const { playSound } = useAudio(
     require("../assets/audios/boxingBell.mp3"),
@@ -75,13 +76,25 @@ export default function Timer() {
       timerId = BackgroundTimer.setInterval(() => {
         const newTime = timeLeft - 1;
         setTimeLeft(newTime);
+
+        let phaseText = "Repos";
+        if (isPreparationPhase) {
+          phaseText = "Préparation";
+        } else if (isWorkPhase) {
+          phaseText = "Travail";
+        }
+
         updateNotification(
           "Timer en cours",
-          `Phase: ${isWorkPhase ? "Travail" : "Repos"}, Temps restant: ${newTime}s`,
+          `Phase: ${phaseText}, Temps restant: ${newTime}s`,
         );
       }, 1000);
     } else if (isRunning && timeLeft === 0) {
-      nextRep();
+      if (isPreparationPhase) {
+        startFirstRep();
+      } else {
+        nextRep();
+      }
     }
 
     return () => {
@@ -89,23 +102,43 @@ export default function Timer() {
         BackgroundTimer.clearInterval(timerId);
       }
     };
-  }, [isRunning, timeLeft]);
+  }, [isRunning, timeLeft, isPreparationPhase]);
 
   const handleStart = () => {
+    // Démarrer avec la phase de préparation si elle est configurée
+    if (timerState.preparationTime > 0) {
+      setIsPreparationPhase(true);
+      setCurrentRep(0);
+      setTimeLeft(timerState.preparationTime);
+    } else {
+      setIsPreparationPhase(false);
+      setCurrentRep(1);
+      setIsWorkPhase(true);
+      setTimeLeft(timerState.workTime);
+    }
+
+    setIsRunning(true);
+    setIsFinish(false);
+
+    const phaseText = timerState.preparationTime > 0 ? "Préparation" : "Travail";
+    updateNotification(
+      "Timer en cours",
+      `Phase: ${phaseText}, Temps restant: ${timeLeft}s`,
+    );
+  };
+
+  const startFirstRep = () => {
+    playSound();
+    setIsPreparationPhase(false);
     setCurrentRep(1);
     setIsWorkPhase(true);
     setTimeLeft(timerState.workTime);
-    setIsRunning(true);
-    setIsFinish(false);
-    updateNotification(
-      "Timer en cours",
-      `Phase: ${isWorkPhase ? "Travail" : "Repos"}, Temps restant: ${timeLeft}s`,
-    );
   };
 
   const handleReset = () => {
     setCurrentRep(0);
     setIsWorkPhase(true);
+    setIsPreparationPhase(false);
     setTimeLeft(timerState.workTime);
     setIsRunning(false);
     setIsFinish(false);
@@ -155,6 +188,7 @@ export default function Timer() {
 
   const renderBgColor: () => TimerBgColor = () => {
     if (isFinish) return "black";
+    if (isPreparationPhase) return "grey";
     if (isWorkPhase) return "red";
 
     return "green";
@@ -167,6 +201,7 @@ export default function Timer() {
       {!isFinish && (
         <TimerContent
           isWorkPhase={isWorkPhase}
+          isPreparationPhase={isPreparationPhase}
           timeLeft={timeLeft}
           reps={timerState.reps}
           bgColor={renderBgColor()}

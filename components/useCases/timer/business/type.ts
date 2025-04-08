@@ -1,1 +1,1 @@
-export type TimerBgColor = 'red' | 'green' | 'black';
+export type TimerBgColor = 'red' | 'green' | 'black' | 'grey';

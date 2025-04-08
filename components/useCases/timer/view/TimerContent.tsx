@@ -10,6 +10,7 @@ import { i18n } from '@/app/i18n/i18n';
 
 interface TimerContentProps {
   isWorkPhase: boolean;
+  isPreparationPhase?: boolean;
   timeLeft: number;
   reps: number;
   currentRep: number;
@@ -26,6 +27,7 @@ const t = i18n.scoped('timer.timerContent');
 
 export default function TimerContent({
   isWorkPhase,
+  isPreparationPhase = false,
   timeLeft,
   reps,
   currentRep,
@@ -44,24 +46,40 @@ export default function TimerContent({
     handleReset();
   };
 
+  const getTitle = () => {
+    if (isPreparationPhase) return t('preparation');
+    if (isWorkPhase) return t('fight');
+    return t('rest');
+  };
+
+  // Handler for disabled buttons during preparation phase
+  const handleNoop = () => {
+    // Ne fait rien si on est en phase de préparation
+  };
+
   return (
     <>
-      <Title>{isWorkPhase ? t('fight') : t('rest')}</Title>
+      <Title isPreparationPhase={isPreparationPhase}>{getTitle()}</Title>
 
       <VerticalSpacer heightUnits={8} />
 
-      <Time>
+      <Time isPreparationPhase={isPreparationPhase}>
         {formatTime(timeLeft)}
       </Time>
 
       <VerticalSpacer heightUnits={8} />
 
-      <Reps>{currentRep} / {reps}</Reps>
+      {!isPreparationPhase && <Reps>{currentRep} / {reps}</Reps>}
+      {isPreparationPhase && <Reps isPreparationPhase={true}>{t('preparationDescription')}</Reps>}
 
       <VerticalSpacer heightUnits={8} />
 
       <ButtonContainer bgColor={bgColor}>
-        <Button label={t('prev')} onPress={previousRep} />
+        <Button
+          label={t('prev')}
+          onPress={isPreparationPhase ? handleNoop : previousRep}
+          status={isPreparationPhase ? 'disabled' : 'ready'}
+        />
 
         <ElasticSpacer />
 
@@ -73,7 +91,11 @@ export default function TimerContent({
 
         <ElasticSpacer />
 
-        <Button label={t('next')} onPress={nextRep} />
+        <Button
+          label={t('next')}
+          onPress={isPreparationPhase ? nextRep : nextRep}
+          status="ready"
+        />
       </ButtonContainer>
 
       <VerticalSpacer heightUnits={4} />
@@ -89,20 +111,20 @@ const ButtonContainer = styled(View)<{ bgColor: TimerBgColor }>(({ theme, bgColo
   justifyContent: 'space-between',
 }));
 
-const Title = styled(Text)(({ theme }) => ({
+const Title = styled(Text)<{ isPreparationPhase?: boolean }>(({ theme, isPreparationPhase = false }) => ({
   fontSize: 50,
   fontWeight: 'bold',
-  color: theme.colors.fixed.white
+  color: isPreparationPhase ? theme.colors.fixed.black : theme.colors.fixed.white
 }));
 
-const Time = styled(Text)(({ theme }) => ({
+const Time = styled(Text)<{ isPreparationPhase?: boolean }>(({ theme, isPreparationPhase = false }) => ({
   fontSize: 100,
   fontWeight: 'bold',
-  color: theme.colors.fixed.white
+  color: isPreparationPhase ? theme.colors.fixed.black : theme.colors.fixed.white
 }));
 
-const Reps = styled(Text)(({ theme }) => ({
+const Reps = styled(Text)<{ isPreparationPhase?: boolean }>(({ theme, isPreparationPhase = false }) => ({
   fontSize: 30,
   fontWeight: 'bold',
-  color: theme.colors.fixed.white
+  color: isPreparationPhase ? theme.colors.fixed.black : theme.colors.fixed.white
 }));

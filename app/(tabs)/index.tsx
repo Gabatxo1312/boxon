@@ -21,22 +21,26 @@ const t = i18n.scoped('dashboard');
 
 export default function Dashboard() {
   const navigation = useNavigation<NavigationProp>();
-  const { timerState, isLoading, updateReps, updateWorkTime, updateRestTime } = useTimerContext();
+  const { timerState, isLoading, updateReps, updateWorkTime, updateRestTime, updatePreparationTime } = useTimerContext();
 
   const [showWorkTimePicker, setShowWorkTimePicker] = useState<boolean>(false);
+  const [showPreparationTimePicker, setShowPreparationTimePicker] = useState<boolean>(false);
   const [showRestTimePicker, setShowRestTimePicker] = useState<boolean>(false);
 
   // Local variables for UI changes
+  const [localPreparationTime, setLocalPreparationTime] = useState<number>(timerState.preparationTime);
   const [localReps, setLocalReps] = useState<number>(timerState.reps);
   const [localWorkTime, setLocalWorkTime] = useState<number>(timerState.workTime);
   const [localRestTime, setLocalRestTime] = useState<number>(timerState.restTime);
 
   // Update local states when store data is loaded
   useEffect(() => {
+    console.log('timerState', timerState);
     if (!isLoading) {
       setLocalReps(timerState.reps);
       setLocalWorkTime(timerState.workTime);
       setLocalRestTime(timerState.restTime);
+      setLocalPreparationTime(timerState.preparationTime);
     }
   }, [isLoading, timerState]);
 
@@ -64,12 +68,34 @@ export default function Dashboard() {
       <VerticalSpacer heightUnits={8} />
 
       <CardContainer>
-        <Card backgroundColor="black">
+        <Card backgroundColor="grey" onPress={() => setShowPreparationTimePicker(true)}>
           <CardTextContainer>
-            <CustomText>{t('repetition')}</CustomText>
-            <NumberSelector reps={localReps} setReps={handleRepsChange} />
+            <BlackCustomText>{t('preparation')}</BlackCustomText>
+            <BlackCustomText>{formatTime(localPreparationTime)}</BlackCustomText>
           </CardTextContainer>
         </Card>
+
+        <TimerPickerModal
+          hideHours
+          visible={showPreparationTimePicker}
+          setIsVisible={setShowPreparationTimePicker}
+          onConfirm={(pickedDuration: any) => {
+            const newPreparationTime = pickedDuration.minutes * 60 + pickedDuration.seconds;
+            setLocalPreparationTime(newPreparationTime);
+            updatePreparationTime(newPreparationTime);
+            setShowPreparationTimePicker(false);
+          }}
+          modalTitle={t('setPreparationTime')}
+          onCancel={() => setShowPreparationTimePicker(false)}
+          closeOnOverlayPress
+          styles={{
+            theme: "dark",
+          }}
+          initialValue={{ minutes: Math.floor(timerState.preparationTime / 60), seconds: timerState.preparationTime % 60 }}
+          modalProps={{
+            overlayOpacity: 0.2,
+          }}
+        />
 
         <Card backgroundColor="red" onPress={() => setShowWorkTimePicker(true)}>
           <CardTextContainer>
@@ -128,6 +154,13 @@ export default function Dashboard() {
             overlayOpacity: 0.2,
           }}
         />
+
+        <Card backgroundColor="black">
+          <CardTextContainer>
+            <CustomText>{t('repetition')}</CustomText>
+            <NumberSelector reps={localReps} setReps={handleRepsChange} />
+          </CardTextContainer>
+        </Card>
       </CardContainer>
 
       <VerticalSpacer heightUnits={5} />
@@ -178,4 +211,8 @@ const CustomText = styled(Text)(({ theme }) => ({
   fontWeight: 'bold',
   textAlign: 'center',
   color: theme.colors.fixed.white
+}))
+
+const BlackCustomText = styled(CustomText)(({ theme }) => ({
+  color: theme.colors.fixed.black
 }))

@@ -4,7 +4,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const TIMER_KEYS = {
   REPS: 'timer_reps',
   WORK_TIME: 'timer_work_time',
-  REST_TIME: 'timer_rest_time'
+  REST_TIME: 'timer_rest_time',
+  PREPARATION_TIME: 'timer_preparation_time'
 };
 
 // Store interface
@@ -12,13 +13,15 @@ export interface TimerState {
   reps: number;
   workTime: number;
   restTime: number;
+  preparationTime: number;
 }
 
 // Default values
 const DEFAULT_STATE: TimerState = {
   reps: 1,
   workTime: 0,
-  restTime: 0
+  restTime: 0,
+  preparationTime: 3
 };
 
 // Store management class
@@ -29,6 +32,14 @@ class TimerStore {
       await AsyncStorage.setItem(TIMER_KEYS.REPS, reps.toString());
     } catch (error) {
       console.error('Error saving repetitions:', error);
+    }
+  }
+
+  async savePreparationTime(preparationTime: number): Promise<void> {
+    try {
+      await AsyncStorage.setItem(TIMER_KEYS.PREPARATION_TIME, preparationTime.toString());
+    } catch (error) {
+      console.error('Error saving preparation time:', error);
     }
   }
 
@@ -56,7 +67,8 @@ class TimerStore {
       await Promise.all([
         this.saveReps(state.reps),
         this.saveWorkTime(state.workTime),
-        this.saveRestTime(state.restTime)
+        this.saveRestTime(state.restTime),
+        this.savePreparationTime(state.preparationTime)
       ]);
     } catch (error) {
       console.error('Error saving state:', error);
@@ -71,6 +83,16 @@ class TimerStore {
     } catch (error) {
       console.error('Error retrieving repetitions:', error);
       return DEFAULT_STATE.reps;
+    }
+  }
+
+  async getPreparationTime(): Promise<number> {
+    try {
+      const value = await AsyncStorage.getItem(TIMER_KEYS.PREPARATION_TIME);
+      return value !== null ? parseInt(value, 10) : DEFAULT_STATE.preparationTime;
+    } catch (error) {
+      console.error('Error retrieving preparation time:', error);
+      return DEFAULT_STATE.preparationTime;
     }
   }
 
@@ -99,16 +121,18 @@ class TimerStore {
   // Method to retrieve complete state
   async getState(): Promise<TimerState> {
     try {
-      const [reps, workTime, restTime] = await Promise.all([
+      const [reps, workTime, restTime, preparationTime] = await Promise.all([
         this.getReps(),
         this.getWorkTime(),
-        this.getRestTime()
+        this.getRestTime(),
+        this.getPreparationTime()
       ]);
 
       return {
         reps,
         workTime,
-        restTime
+        restTime,
+        preparationTime
       };
     } catch (error) {
       console.error('Error retrieving state:', error);

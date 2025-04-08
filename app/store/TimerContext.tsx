@@ -8,6 +8,7 @@ interface TimerContextType {
   updateReps: (reps: number) => Promise<void>;
   updateWorkTime: (workTime: number) => Promise<void>;
   updateRestTime: (restTime: number) => Promise<void>;
+  updatePreparationTime: (preparationTime: number) => Promise<void>;
   updateState: (state: Partial<TimerState>) => Promise<void>;
 }
 
@@ -16,12 +17,14 @@ const defaultContextValue: TimerContextType = {
   timerState: {
     reps: 1,
     workTime: 0,
-    restTime: 0
+    restTime: 0,
+    preparationTime: 3
   },
   isLoading: true,
   updateReps: async () => {},
   updateWorkTime: async () => {},
   updateRestTime: async () => {},
+  updatePreparationTime: async () => {},
   updateState: async () => {}
 };
 
@@ -41,7 +44,8 @@ export const TimerProvider: React.FC<TimerProviderProps> = ({ children }) => {
   const [timerState, setTimerState] = useState<TimerState>({
     reps: 1,
     workTime: 0,
-    restTime: 0
+    restTime: 0,
+    preparationTime: 3
   });
   const [isLoading, setIsLoading] = useState(true);
 
@@ -71,6 +75,14 @@ export const TimerProvider: React.FC<TimerProviderProps> = ({ children }) => {
     }
   };
 
+	const updatePreparationTime = async (preparationTime: number) => {
+		try {
+			await timerStore.savePreparationTime(preparationTime);
+			setTimerState(prev => ({ ...prev, preparationTime }));
+		} catch (error) {
+			console.error('Error updating preparation time:', error);
+		}
+	}
   // Update work time
   const updateWorkTime = async (workTime: number) => {
     try {
@@ -108,6 +120,7 @@ export const TimerProvider: React.FC<TimerProviderProps> = ({ children }) => {
     updateReps,
     updateWorkTime,
     updateRestTime,
+    updatePreparationTime,
     updateState
   };
 

@@ -102,7 +102,8 @@ describe('TimerStore', () => {
       const state: TimerState = {
         reps: 3,
         workTime: 40,
-        restTime: 20
+        restTime: 20,
+        preparationTime: 3
       };
 
       await timerStore.saveState(state);
@@ -233,7 +234,8 @@ describe('TimerStore', () => {
       expect(result).toEqual({
         reps: 3,
         workTime: 40,
-        restTime: 20
+        restTime: 20,
+        preparationTime: 3
       });
 
       expect(mockedAsyncStorage.getItem).toHaveBeenCalledWith('timer_reps');
@@ -250,7 +252,8 @@ describe('TimerStore', () => {
       expect(result).toEqual({
         reps: 1,
         workTime: 0,
-        restTime: 0
+        restTime: 0,
+        preparationTime: 3
       }); // Default values
 
       expect(consoleSpy).toHaveBeenCalledWith(
