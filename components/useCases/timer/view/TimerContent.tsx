@@ -1,12 +1,11 @@
+import React from 'react';
 import { Text, View } from '@/components/shared/Themed';
 import styled from '@emotion/native';
 import { formatTime } from '@/components/shared/business/timeHelpers';
 import Button from '@/components/shared/Button';
-import { ElasticSpacer, HorizontalSpacer, VerticalSpacer } from '@/components/shared/Spacers';
+import { ElasticSpacer, VerticalSpacer } from '@/components/shared/Spacers';
 import { TimerBgColor } from '@/components/useCases/timer/business/type';
-import { useNavigation } from 'expo-router';
-import { NativeStackNavigationProp } from 'react-native-screens/lib/typescript/native-stack/types';
-import { RootStackParamList } from '@/app/RootStackParamList';
+import { useRouter } from 'expo-router';
 import { i18n } from '@/app/i18n/i18n';
 
 interface TimerContentProps {
@@ -22,8 +21,6 @@ interface TimerContentProps {
   bgColor: TimerBgColor;
 }
 
-type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Dashboard'>;
-
 const t = i18n.scoped('timer.timerContent');
 
 export default function TimerContent({
@@ -38,7 +35,7 @@ export default function TimerContent({
   previousRep,
   bgColor,
 }: TimerContentProps ) {
-  const navigation = useNavigation<NavigationProp>();
+  const router = useRouter();
 
   return (
     <>
@@ -74,7 +71,7 @@ export default function TimerContent({
 
       <VerticalSpacer heightUnits={4} />
 
-      <Button label={i18n.t('back')} onPress={() => navigation.navigate('Dashboard')} />
+      <Button label={i18n.t('back')} onPress={() => router.push('/')} />
     </>
   );
 }

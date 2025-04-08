@@ -12,7 +12,8 @@
     "types": "tsc --noEmit",
     "lint": "eslint --ext .ts,.tsx .",
     "lint:fix": "eslint --fix --ext .ts,.tsx .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "build:android": "eas build --profile development --platform android"
   },
   "jest": {
     "preset": "jest-expo",
@@ -30,7 +31,6 @@
     "@react-native-async-storage/async-storage": "1.23.1",
     "@react-native-picker/picker": "2.7.5",
     "@react-navigation/native": "^6.0.2",
-    "@testing-library/react-native": "^12.7.2",
     "expo": "~51.0.39",
     "expo-av": "~14.0.7",
     "expo-dev-client": "~4.0.29",
@@ -60,6 +60,7 @@
   "devDependencies": {
     "@babel/core": "^7.20.0",
     "@testing-library/jest-native": "^5.4.3",
+    "@testing-library/react-native": "^13.2.0",
     "@types/react": "~18.2.45",
     "@types/react-native-background-timer": "^2.0.2",
     "@types/react-native-push-notification": "^8.1.4",

@@ -9,7 +9,7 @@ export function useAudio(soundFile: any, soundEnabled: boolean) {
     const configureAudio = async () => {
       await Audio.setAudioModeAsync({
         allowsRecordingIOS: false,
-        staysActiveInBackground: false,
+        staysActiveInBackground: true,
         playsInSilentModeIOS: true,
         shouldDuckAndroid: true,
         playThroughEarpieceAndroid: false,

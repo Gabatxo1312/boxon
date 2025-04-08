@@ -1,25 +1,22 @@
+import React from 'react';
 import { Text, View } from '@/components/shared/Themed';
 import styled from '@emotion/native';
-import { useNavigation } from 'expo-router';
-import { NativeStackNavigationProp } from 'react-native-screens/lib/typescript/native-stack/types';
+import { useRouter } from 'expo-router';
 
 import Button from '@/components/shared/Button';
 import { HorizontalSpacer, VerticalSpacer } from '@/components/shared/Spacers';
-import { RootStackParamList } from '@/app/RootStackParamList';
 import { i18n } from '@/app/i18n/i18n';
 
 type FinishContentProps = {
   handleStart: () => void;
 };
 
-type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Dashboard'>;
-
 const t = i18n.scoped('timer.finishContent');
 
 export default function FinishContent({
   handleStart
 }: FinishContentProps) {
-  const navigation = useNavigation<NavigationProp>();
+  const router = useRouter();
 
   return (
     <>
@@ -32,7 +29,7 @@ export default function FinishContent({
 
         <HorizontalSpacer widthUnits={3} />
 
-        <Button label={i18n.t('back')} onPress={() => navigation.navigate('Dashboard')} />
+        <Button label={i18n.t('back')} onPress={() => router.push('/')} />
       </Row>
     </>
   );
