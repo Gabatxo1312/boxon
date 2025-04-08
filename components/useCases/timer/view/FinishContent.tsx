@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from '@/components/shared/Themed';
 import styled from '@emotion/native';
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 
 import Button from '@/components/shared/Button';
 import { HorizontalSpacer, VerticalSpacer } from '@/components/shared/Spacers';
@@ -18,10 +18,10 @@ export default function FinishContent({
   handleStart,
   handleReset
 }: FinishContentProps) {
-  const router = useRouter();
+  const navigation = useNavigation();
 
   const handleBackClick = () => {
-    router.push('/');
+    navigation.goBack();
     handleReset();
   };
 

@@ -5,7 +5,7 @@ exports[`[Component] NumberSelect renders correctly 1`] = `
   style={
     [
       {
-        "backgroundColor": "#fff",
+        "backgroundColor": "#FFFFFF",
       },
       [
         {
@@ -22,7 +22,7 @@ exports[`[Component] NumberSelect renders correctly 1`] = `
     style={
       [
         {
-          "color": "#000",
+          "color": "#000000",
         },
         [
           {
@@ -54,7 +54,7 @@ exports[`[Component] NumberSelect renders correctly 1`] = `
     style={
       [
         {
-          "color": "#000",
+          "color": "#000000",
         },
         [
           {
@@ -87,7 +87,7 @@ exports[`[Component] NumberSelect renders correctly 1`] = `
     style={
       [
         {
-          "color": "#000",
+          "color": "#000000",
         },
         [
           {

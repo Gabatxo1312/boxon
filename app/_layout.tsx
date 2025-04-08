@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 import { i18n } from './i18n/i18n';
 import { LanguageProvider } from '@/app/shared/providers/LanguageProvider';
+import { TimerProvider } from '@/app/store/TimerContext';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -52,11 +53,13 @@ function RootLayoutNav() {
   return (
     <LanguageProvider>
       <ThemeProvider theme={dynamicTheme}>
-        <Stack>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="Timer" options={{ headerShown: false }} />
-          <Stack.Screen name="Settings" options={{ headerShown: true, title: i18n.t('settings.title') }} />
-        </Stack>
+        <TimerProvider>
+          <Stack>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="Timer" options={{ headerShown: false }} />
+            <Stack.Screen name="Settings" options={{ headerShown: true, title: i18n.t('settings.title') }} />
+          </Stack>
+        </TimerProvider>
       </ThemeProvider>
     </LanguageProvider>
   );

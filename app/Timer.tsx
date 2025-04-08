@@ -11,6 +11,7 @@ import { loadUserSettings } from "@/components/shared/business/AsyncStorage";
 import BackgroundTimer from "react-native-background-timer";
 import { useAudio } from "@/components/useCases/timer/business/useAudio";
 import { useNotification } from "@/components/useCases/timer/business/useNotifications";
+import { useTimerContext } from "@/app/store/TimerContext";
 
 interface TimerProps {
   reps: number;
@@ -21,8 +22,8 @@ interface TimerProps {
 export default function Timer() {
   const navigation = useNavigation();
   const route = useRoute();
+  const { timerState } = useTimerContext();
 
-  const { reps, restTime, workTime } = route.params as TimerProps;
   const [currentRep, setCurrentRep] = useState<number>(0);
   const [timeLeft, setTimeLeft] = useState<number>(0);
   const [isWorkPhase, setIsWorkPhase] = useState<boolean>(true);
@@ -51,7 +52,7 @@ export default function Timer() {
         handleStart();
         await activateKeepAwakeAsync();
       } catch (error) {
-        throw new Error("Erreur lors du chargement des paramètres utilisateur");
+        throw new Error("Error loading user settings");
       }
     };
 
@@ -93,7 +94,7 @@ export default function Timer() {
   const handleStart = () => {
     setCurrentRep(1);
     setIsWorkPhase(true);
-    setTimeLeft(workTime);
+    setTimeLeft(timerState.workTime);
     setIsRunning(true);
     setIsFinish(false);
     updateNotification(
@@ -103,24 +104,24 @@ export default function Timer() {
   };
 
   const handleReset = () => {
-    setCurrentRep(1);
+    setCurrentRep(0);
     setIsWorkPhase(true);
-    setTimeLeft(workTime);
+    setTimeLeft(timerState.workTime);
     setIsRunning(false);
     setIsFinish(false);
     cancelNotification();
   };
 
   const nextRep = () => {
-    if (currentRep < reps) {
+    if (currentRep < timerState.reps) {
       if (isWorkPhase) {
         playSound();
         setIsWorkPhase(false);
-        setTimeLeft(restTime);
+        setTimeLeft(timerState.restTime);
       } else {
         playSound();
         setIsWorkPhase(true);
-        setTimeLeft(workTime);
+        setTimeLeft(timerState.workTime);
         setCurrentRep((prevRep) => prevRep + 1);
       }
     } else {
@@ -135,12 +136,12 @@ export default function Timer() {
     if (isWorkPhase) {
       if (currentRep > 1) {
         setIsWorkPhase(false);
-        setTimeLeft(restTime);
+        setTimeLeft(timerState.restTime);
         setCurrentRep((prevRep) => prevRep - 1);
       }
     } else {
       setIsWorkPhase(true);
-      setTimeLeft(workTime);
+      setTimeLeft(timerState.workTime);
     }
   };
 
@@ -167,7 +168,7 @@ export default function Timer() {
         <TimerContent
           isWorkPhase={isWorkPhase}
           timeLeft={timeLeft}
-          reps={reps}
+          reps={timerState.reps}
           bgColor={renderBgColor()}
           currentRep={currentRep}
           isRunning={isRunning}

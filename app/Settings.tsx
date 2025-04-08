@@ -81,7 +81,7 @@ const Title = styled(Text)(({ theme }) => ({
   textAlign: 'center',
   fontSize: 40,
   fontWeight: 'bold',
-  color: theme.colors.black
+  color: theme.colors.fixed.black
 }));
 
 const Row = styled.View({
@@ -93,4 +93,3 @@ const Row = styled.View({
 const Container = styled.View({
   padding: 20
 })
-

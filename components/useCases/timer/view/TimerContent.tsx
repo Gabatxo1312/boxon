@@ -5,7 +5,7 @@ import { formatTime } from '@/components/shared/business/timeHelpers';
 import Button from '@/components/shared/Button';
 import { ElasticSpacer, VerticalSpacer } from '@/components/shared/Spacers';
 import { TimerBgColor } from '@/components/useCases/timer/business/type';
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import { i18n } from '@/app/i18n/i18n';
 
 interface TimerContentProps {
@@ -37,10 +37,10 @@ export default function TimerContent({
   previousRep,
   bgColor,
 }: TimerContentProps ) {
-  const router = useRouter();
+  const navigation = useNavigation();
 
   const handleBackClick = () => {
-    router.push('/');
+    navigation.goBack();
     handleReset();
   };
 

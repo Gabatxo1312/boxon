@@ -8,7 +8,6 @@ export const theme = {
 };
 
 export const useThemeColors = () => {
-  const colorScheme = useColorScheme() ?? 'light';
   return {
     ...theme,
   };

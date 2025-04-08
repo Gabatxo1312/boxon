@@ -34,7 +34,7 @@ describe('[Component] Card', () => {
     const { getByTestId } = renderComponent({ backgroundColor: 'green'});
 
     const card = getByTestId('card');
-    expect(card?.props.style[0].backgroundColor).toEqual(theme.colors.green);
+    expect(card?.props.style[0].backgroundColor).toEqual(theme.colors.fixed.green);
   });
 
   test('does not render as TouchableOpacity when onPress is not provided', () => {
@@ -56,5 +56,3 @@ describe('[Component] Card', () => {
     expect(onPressMock).toHaveBeenCalled();
   });
 });
-
-
