@@ -9,14 +9,21 @@ import { i18n } from '@/app/i18n/i18n';
 
 type FinishContentProps = {
   handleStart: () => void;
+  handleReset: () => void;
 };
 
 const t = i18n.scoped('timer.finishContent');
 
 export default function FinishContent({
-  handleStart
+  handleStart,
+  handleReset
 }: FinishContentProps) {
   const router = useRouter();
+
+  const handleBackClick = () => {
+    router.push('/');
+    handleReset();
+  };
 
   return (
     <>
@@ -29,7 +36,7 @@ export default function FinishContent({
 
         <HorizontalSpacer widthUnits={3} />
 
-        <Button label={i18n.t('back')} onPress={() => router.push('/')} />
+        <Button label={i18n.t('back')} onPress={handleBackClick} />
       </Row>
     </>
   );
@@ -43,5 +50,5 @@ const Row = styled(View)(() => ({
 const Time = styled(Text)(({ theme }) => ({
   fontSize: 70,
   fontWeight: 'bold',
-  color: theme.colors.white
+  color: theme.colors.fixed.white
 }));

@@ -43,7 +43,7 @@ const Container = styled.View<{
   width: '100%',
   borderRadius: 10,
   overflow: 'hidden',
-  backgroundColor: theme.colors[bgColor]
+  backgroundColor: theme.colors.fixed[bgColor]
 }));
 
 export default Card;

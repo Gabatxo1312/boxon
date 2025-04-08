@@ -69,9 +69,9 @@ const Container = styled.TouchableOpacity<{
   disabled: boolean;
   secondary: boolean;
 }>(({ theme, bgColor, secondary }) => ({
-  backgroundColor: theme.colors[bgColor],
+  backgroundColor: theme.colors.fixed[bgColor],
   borderWidth: secondary ? 1 : 0,
-  borderColor: theme.colors[bgColor],
+  borderColor: theme.colors.fixed[bgColor],
   borderRadius: 6,
   height: theme.layout.gridUnit * 12,
   justifyContent: 'center',
@@ -81,13 +81,13 @@ const Container = styled.TouchableOpacity<{
 }));
 
 const Label = styled(Text)<{ color: LabelColor }>(({ theme, color }) => ({
-  color: theme.colors[color],
+  color: theme.colors.fixed[color],
   fontSize: 16,
   fontWeight: 'semibold',
 }));
 
 const SecondaryLabel = styled(Text)<{ bgColor: ButtonColor }>(({ theme, bgColor }) => ({
-  color: theme.colors[bgColor],
+  color: theme.colors.fixed[bgColor],
   fontWeight: 'semibold',
 }));
 
@@ -97,4 +97,3 @@ const IconContainer = styled.View(({ theme }) => ({
   alignItems: 'center',
   justifyContent: 'center',
 }));
-

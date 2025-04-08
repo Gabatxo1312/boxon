@@ -1,14 +1,22 @@
-import { colors } from './colors';
+import Colors from '@/constants/Colors';
 import { layout } from './layout';
+import { useColorScheme } from 'react-native';
 
 export const theme = {
-  colors,
+  colors: Colors,
   layout
+};
+
+export const useThemeColors = () => {
+  const colorScheme = useColorScheme() ?? 'light';
+  return {
+    ...theme,
+  };
 };
 
 declare module '@emotion/react' {
   export interface Theme {
-    colors: typeof colors;
+    colors: typeof Colors;
     layout: typeof layout;
   }
 }

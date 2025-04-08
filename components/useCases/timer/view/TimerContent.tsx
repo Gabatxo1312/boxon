@@ -19,6 +19,7 @@ interface TimerContentProps {
   nextRep: () => void;
   previousRep: () => void;
   bgColor: TimerBgColor;
+  handleReset: () => void;
 }
 
 const t = i18n.scoped('timer.timerContent');
@@ -31,11 +32,17 @@ export default function TimerContent({
   isRunning,
   handleStop,
   handleContine,
+  handleReset,
   nextRep,
   previousRep,
   bgColor,
 }: TimerContentProps ) {
   const router = useRouter();
+
+  const handleBackClick = () => {
+    router.push('/');
+    handleReset();
+  };
 
   return (
     <>
@@ -71,13 +78,13 @@ export default function TimerContent({
 
       <VerticalSpacer heightUnits={4} />
 
-      <Button label={i18n.t('back')} onPress={() => router.push('/')} />
+      <Button label={i18n.t('back')} onPress={handleBackClick} />
     </>
   );
 }
 
 const ButtonContainer = styled(View)<{ bgColor: TimerBgColor }>(({ theme, bgColor }) => ({
-  backgroundColor: theme.colors[bgColor],
+  backgroundColor: theme.colors.fixed[bgColor],
   flexDirection: 'row',
   justifyContent: 'space-between',
 }));
@@ -85,17 +92,17 @@ const ButtonContainer = styled(View)<{ bgColor: TimerBgColor }>(({ theme, bgColo
 const Title = styled(Text)(({ theme }) => ({
   fontSize: 50,
   fontWeight: 'bold',
-  color: theme.colors.white
+  color: theme.colors.fixed.white
 }));
 
 const Time = styled(Text)(({ theme }) => ({
   fontSize: 100,
   fontWeight: 'bold',
-  color: theme.colors.white
+  color: theme.colors.fixed.white
 }));
 
 const Reps = styled(Text)(({ theme }) => ({
   fontSize: 30,
   fontWeight: 'bold',
-  color: theme.colors.white
+  color: theme.colors.fixed.white
 }));

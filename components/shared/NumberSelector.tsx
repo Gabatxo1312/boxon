@@ -42,6 +42,5 @@ const CustomText = styled(Text)(({ theme }) => ({
   fontSize: 20,
   fontWeight: 'bold',
   textAlign: 'center',
-  color: theme.colors.white
+  color: theme.colors.fixed.white
 }))
-

@@ -1,6 +1,6 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { ThemeProvider } from '@emotion/react';
-import { theme } from '@/app/shared/theme/index';
+import { useThemeColors } from '@/app/shared/theme/index';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -47,9 +47,11 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
+  const dynamicTheme = useThemeColors();
+
   return (
     <LanguageProvider>
-      <ThemeProvider theme={theme}>
+      <ThemeProvider theme={dynamicTheme}>
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="Timer" options={{ headerShown: false }} />

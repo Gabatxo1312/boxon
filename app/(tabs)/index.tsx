@@ -113,7 +113,7 @@ const Title = styled(Text)(({ theme }) => ({
   textAlign: 'center',
   fontSize: 40,
   fontWeight: 'bold',
-  color: theme.colors.black
+  color: theme.colors.fixed.black
 }));
 
 const Container = styled.View({
@@ -135,7 +135,5 @@ const CustomText = styled(Text)(({ theme }) => ({
   fontSize: 20,
   fontWeight: 'bold',
   textAlign: 'center',
-  color: theme.colors.white
+  color: theme.colors.fixed.white
 }))
-
-

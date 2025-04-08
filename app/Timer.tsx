@@ -102,6 +102,15 @@ export default function Timer() {
     );
   };
 
+  const handleReset = () => {
+    setCurrentRep(1);
+    setIsWorkPhase(true);
+    setTimeLeft(workTime);
+    setIsRunning(false);
+    setIsFinish(false);
+    cancelNotification();
+  };
+
   const nextRep = () => {
     if (currentRep < reps) {
       if (isWorkPhase) {
@@ -152,7 +161,7 @@ export default function Timer() {
 
   return (
     <Container bgColor={renderBgColor()}>
-      {isFinish && <FinishContent handleStart={handleStart} />}
+      {isFinish && <FinishContent handleStart={handleStart} handleReset={handleReset} />}
 
       {!isFinish && (
         <TimerContent
@@ -164,6 +173,7 @@ export default function Timer() {
           isRunning={isRunning}
           nextRep={nextRep}
           previousRep={previousRep}
+          handleReset={handleReset}
           handleStop={handleStop}
           handleContine={handleContine}
         />
@@ -177,6 +187,6 @@ const Container = styled(View)<{ bgColor: TimerBgColor }>(
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: theme.colors[bgColor],
+    backgroundColor: theme.colors.fixed[bgColor],
   }),
 );
