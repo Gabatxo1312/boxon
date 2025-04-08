@@ -9,7 +9,7 @@ type ButtonColor = 'green' | 'red' | 'grey' | 'white';
 type LabelColor =  ButtonColor | 'black';
 type IconLocation = 'left' | 'right';
 
-interface ButtonProps {
+export interface ButtonProps {
   label?: string;
   color?: ButtonColor;
   labelColor?: LabelColor;

@@ -10,13 +10,15 @@ jest.mock('../TimerStore', () => ({
     saveWorkTime: jest.fn(),
     saveRestTime: jest.fn(),
     saveState: jest.fn(),
+    savePreparationTime: jest.fn(),
   }
 }));
 
 const mockTimerState = {
   reps: 5,
   workTime: 30,
-  restTime: 10
+  restTime: 10,
+  preparationTime: 3
 };
 
 describe('TimerContext', () => {
@@ -167,6 +169,158 @@ describe('TimerContext', () => {
 
     // Verify state was updated
     expect(result.current.timerState.restTime).toBe(15);
+  });
+
+  it('should handle errors when updating rest time', async () => {
+    // Simulate an error
+    (timerStore.saveRestTime as jest.Mock<Promise<void>>).mockRejectedValueOnce(new Error('Saving error'));
+
+    // Spy on console.error
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { result } = renderHook(() => useTimerContext(), {
+      wrapper: TimerProvider
+    });
+
+    // Wait for initial loading to complete
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    // Attempt to update rest time
+    await act(async () => {
+      await result.current.updateRestTime(15);
+    });
+
+    // Verify error was logged
+    expect(console.error).toHaveBeenCalledWith(
+      'Error updating rest time:',
+      expect.any(Error)
+    );
+
+    // Restore console.error
+    (console.error as jest.MockedFunction<typeof console.error>).mockRestore();
+  });
+
+  it('should handle errors when updating work time', async () => {
+    // Simulate an error
+    (timerStore.saveWorkTime as jest.Mock<Promise<void>>).mockRejectedValueOnce(new Error('Saving error'));
+
+    // Spy on console.error
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { result } = renderHook(() => useTimerContext(), {
+      wrapper: TimerProvider
+    });
+
+    // Wait for initial loading to complete
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    // Attempt to update work time
+    await act(async () => {
+      await result.current.updateWorkTime(45);
+    });
+
+    // Verify error was logged
+    expect(console.error).toHaveBeenCalledWith(
+      'Error updating work time:',
+      expect.any(Error)
+    );
+
+    // Restore console.error
+    (console.error as jest.MockedFunction<typeof console.error>).mockRestore();
+  });
+
+  it('should update preparation time', async () => {
+    const { result } = renderHook(() => useTimerContext(), {
+      wrapper: TimerProvider
+    });
+
+    // Wait for initial loading to complete
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    // Update preparation time
+    await act(async () => {
+      await result.current.updatePreparationTime(5);
+    });
+
+    // Verify savePreparationTime was called with the correct value
+    expect(timerStore.savePreparationTime).toHaveBeenCalledWith(5);
+
+    // Verify state was updated
+    expect(result.current.timerState.preparationTime).toBe(5);
+  });
+
+  it('should handle errors when updating preparation time', async () => {
+    // Simulate an error
+    (timerStore.savePreparationTime as jest.Mock<Promise<void>>).mockRejectedValueOnce(new Error('Saving error'));
+
+    // Spy on console.error
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { result } = renderHook(() => useTimerContext(), {
+      wrapper: TimerProvider
+    });
+
+    // Wait for initial loading to complete
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    // Attempt to update preparation time
+    await act(async () => {
+      await result.current.updatePreparationTime(5);
+    });
+
+    // Verify error was logged
+    expect(console.error).toHaveBeenCalledWith(
+      'Error updating preparation time:',
+      expect.any(Error)
+    );
+
+    // Restore console.error
+    (console.error as jest.MockedFunction<typeof console.error>).mockRestore();
+  });
+
+  it('should handle errors when updating multiple values at once', async () => {
+    // Simulate an error
+    (timerStore.saveState as jest.Mock<Promise<void>>).mockRejectedValueOnce(new Error('Saving error'));
+
+    // Spy on console.error
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { result } = renderHook(() => useTimerContext(), {
+      wrapper: TimerProvider
+    });
+
+    // Wait for initial loading to complete
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    const newState = {
+      reps: 8,
+      workTime: 60,
+      restTime: 20
+    };
+
+    // Attempt to update complete state
+    await act(async () => {
+      await result.current.updateState(newState);
+    });
+
+    // Verify error was logged
+    expect(console.error).toHaveBeenCalledWith(
+      'Error updating state:',
+      expect.any(Error)
+    );
+
+    // Restore console.error
+    (console.error as jest.MockedFunction<typeof console.error>).mockRestore();
   });
 
   it('should update multiple values at once', async () => {

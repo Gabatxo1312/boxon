@@ -1,11 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { saveUserSettings, loadUserSettings } from '../AsyncStorage';
 
-// Mock de AsyncStorage
 jest.mock('@react-native-async-storage/async-storage', () => ({
   setItem: jest.fn(),
   getItem: jest.fn(),
 }));
+
+const mockedSetItem = AsyncStorage.setItem as jest.MockedFunction<typeof AsyncStorage.setItem>;
+const mockedGetItem = AsyncStorage.getItem as jest.MockedFunction<typeof AsyncStorage.getItem>;
 
 describe('UserSettings functions', () => {
   afterEach(() => {
@@ -23,7 +25,7 @@ describe('UserSettings functions', () => {
     });
 
     test('should throw an error if AsyncStorage.setItem fails', async () => {
-      AsyncStorage.setItem.mockRejectedValueOnce(new Error('AsyncStorage error'));
+      mockedSetItem.mockRejectedValueOnce(new Error('AsyncStorage error'));
 
       await expect(saveUserSettings('theme', 'dark')).rejects.toThrow(
         'Failed to load the data from AsyncStorage'
@@ -36,7 +38,7 @@ describe('UserSettings functions', () => {
       const key = 'theme';
       const value = 'dark';
 
-      AsyncStorage.getItem.mockResolvedValueOnce(value);
+      mockedGetItem.mockResolvedValueOnce(value);
 
       const result = await loadUserSettings(key);
 
@@ -46,7 +48,7 @@ describe('UserSettings functions', () => {
     });
 
     test('should return null if the value does not exist in AsyncStorage', async () => {
-      AsyncStorage.getItem.mockResolvedValueOnce(null);
+      mockedGetItem.mockResolvedValueOnce(null);
 
       const result = await loadUserSettings('nonexistent_key');
 
@@ -54,7 +56,7 @@ describe('UserSettings functions', () => {
     });
 
     test('should throw an error if AsyncStorage.getItem fails', async () => {
-      AsyncStorage.getItem.mockRejectedValueOnce(new Error('AsyncStorage error'));
+      mockedGetItem.mockRejectedValueOnce(new Error('AsyncStorage error'));
 
       await expect(loadUserSettings('theme')).rejects.toThrow(
         'Failed to load the data from AsyncStorage'

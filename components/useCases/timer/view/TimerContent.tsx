@@ -16,7 +16,7 @@ interface TimerContentProps {
   currentRep: number;
   isRunning: boolean;
   handleStop: () => void;
-  handleContine: () => void;
+  handleContinue: () => void;
   nextRep: () => void;
   previousRep: () => void;
   bgColor: TimerBgColor;
@@ -33,7 +33,7 @@ export default function TimerContent({
   currentRep,
   isRunning,
   handleStop,
-  handleContine,
+  handleContinue,
   handleReset,
   nextRep,
   previousRep,
@@ -86,7 +86,7 @@ export default function TimerContent({
         {isRunning ? (
           <Button label={t('stop')} onPress={handleStop} />
         ) : (
-          <Button label={t('start')} onPress={handleContine} />
+          <Button label={t('start')} onPress={handleContinue} />
         )}
 
         <ElasticSpacer />

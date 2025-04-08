@@ -178,7 +178,7 @@ export default function Timer() {
     }
   };
 
-  const handleContine = () => {
+  const handleContinue = () => {
     setIsRunning(true);
   };
 
@@ -211,7 +211,7 @@ export default function Timer() {
           previousRep={previousRep}
           handleReset={handleReset}
           handleStop={handleStop}
-          handleContine={handleContine}
+          handleContinue={handleContinue}
         />
       )}
     </Container>

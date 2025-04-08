@@ -3,7 +3,7 @@ import styled from '@emotion/native';
 
 import { HorizontalSpacer } from './Spacers';
 
-type FinishContentProps = {
+export interface NumberSelectorProps {
   reps: number;
   setReps: (reps: number) => void;
 };
@@ -11,7 +11,7 @@ type FinishContentProps = {
 export default function NumberSelector({
   setReps,
   reps
-}: FinishContentProps) {
+}: NumberSelectorProps) {
   const addReps: () => void = () => {
     setReps(reps + 1);
   }

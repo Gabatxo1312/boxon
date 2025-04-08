@@ -1,9 +1,9 @@
 import React from 'react';
 import { fireEvent } from '@testing-library/react-native';
 import { render } from '@/components/testUtils';
-import NumberSelector from '@/components/shared/NumberSelector';
+import NumberSelector, { NumberSelectorProps } from '@/components/shared/NumberSelector';
 
-const renderComponent = ({ reps = 5, setReps = jest.fn() } = {}) => {
+const renderComponent = ({ reps = 5, setReps = jest.fn() }: NumberSelectorProps) => {
   const base = render(
     <NumberSelector reps={reps} setReps={setReps} />
   );
@@ -13,20 +13,20 @@ const renderComponent = ({ reps = 5, setReps = jest.fn() } = {}) => {
 
 describe('[Component] NumberSelect', () => {
   test('renders correctly', () => {
-    const component = renderComponent();
+    const component = renderComponent({ reps: 5, setReps: jest.fn() });
 
     expect(component).toMatchSnapshot();
   });
 
   test('renders the correct initial reps value', () => {
-    const { getByText } = renderComponent()
+    const { getByText } = renderComponent({ reps: 5, setReps: jest.fn() });
 
     expect(getByText('5')).toBeTruthy();
   });
 
   test('increments reps when "+" is pressed', () => {
     const setRepsMock = jest.fn();
-    const { getByText } = renderComponent({ setReps: setRepsMock });
+    const { getByText } = renderComponent({ reps: 5, setReps: setRepsMock });
 
     fireEvent.press(getByText('+'));
 
@@ -35,7 +35,7 @@ describe('[Component] NumberSelect', () => {
 
   test('decrements reps when "-" is pressed', () => {
     const setRepsMock = jest.fn();
-    const { getByText } = renderComponent({ setReps: setRepsMock });
+    const { getByText } = renderComponent({ reps: 5, setReps: setRepsMock });
 
     fireEvent.press(getByText('-'));
 

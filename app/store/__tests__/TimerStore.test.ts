@@ -11,6 +11,27 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 const mockedAsyncStorage = AsyncStorage as jest.Mocked<typeof AsyncStorage>;
 
 describe('TimerStore', () => {
+  // Tests pour savePreparationTime method
+  describe('savePreparationTime', () => {
+    test('should save preparation time in AsyncStorage', async () => {
+      await timerStore.savePreparationTime(5);
+      expect(mockedAsyncStorage.setItem).toHaveBeenCalledWith('timer_preparation_time', '5');
+    });
+
+    test('should handle errors when saving preparation time', async () => {
+      const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
+      mockedAsyncStorage.setItem.mockRejectedValueOnce(new Error('AsyncStorage Error'));
+
+      await timerStore.savePreparationTime(5);
+
+      expect(consoleSpy).toHaveBeenCalledWith(
+        'Error saving preparation time:',
+        expect.any(Error)
+      );
+      consoleSpy.mockRestore();
+    });
+  });
+
   // Clear all mocks after each test
   afterEach(() => {
     jest.clearAllMocks();
@@ -85,7 +106,8 @@ describe('TimerStore', () => {
       const state: TimerState = {
         reps: 3,
         workTime: 40,
-        restTime: 20
+        restTime: 20,
+        preparationTime: 5
       };
 
       await timerStore.saveState(state);
@@ -93,6 +115,7 @@ describe('TimerStore', () => {
       expect(mockedAsyncStorage.setItem).toHaveBeenCalledWith('timer_reps', '3');
       expect(mockedAsyncStorage.setItem).toHaveBeenCalledWith('timer_work_time', '40');
       expect(mockedAsyncStorage.setItem).toHaveBeenCalledWith('timer_rest_time', '20');
+      expect(mockedAsyncStorage.setItem).toHaveBeenCalledWith('timer_preparation_time', '5');
     });
 
     test('should handle errors when saving state', async () => {
@@ -145,6 +168,41 @@ describe('TimerStore', () => {
       expect(result).toBe(1); // Default value
       expect(consoleSpy).toHaveBeenCalledWith(
         'Error retrieving repetitions:',
+        expect.any(Error)
+      );
+      consoleSpy.mockRestore();
+    });
+  });
+
+  // Tests for getPreparationTime method
+  describe('getPreparationTime', () => {
+    test('should retrieve preparation time from AsyncStorage', async () => {
+      mockedAsyncStorage.getItem.mockResolvedValueOnce('5');
+
+      const result = await timerStore.getPreparationTime();
+
+      expect(result).toBe(5);
+      expect(mockedAsyncStorage.getItem).toHaveBeenCalledWith('timer_preparation_time');
+    });
+
+    test('should return default value if no data is found', async () => {
+      mockedAsyncStorage.getItem.mockResolvedValueOnce(null);
+
+      const result = await timerStore.getPreparationTime();
+
+      expect(result).toBe(3); // Default preparation time value
+      expect(mockedAsyncStorage.getItem).toHaveBeenCalledWith('timer_preparation_time');
+    });
+
+    test('should handle errors when retrieving preparation time', async () => {
+      const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
+      mockedAsyncStorage.getItem.mockRejectedValueOnce(new Error('AsyncStorage Error'));
+
+      const result = await timerStore.getPreparationTime();
+
+      expect(result).toBe(3); // Default value
+      expect(consoleSpy).toHaveBeenCalledWith(
+        'Error retrieving preparation time:',
         expect.any(Error)
       );
       consoleSpy.mockRestore();
@@ -227,7 +285,8 @@ describe('TimerStore', () => {
       mockedAsyncStorage.getItem
         .mockResolvedValueOnce('3') // reps
         .mockResolvedValueOnce('40') // workTime
-        .mockResolvedValueOnce('20'); // restTime
+        .mockResolvedValueOnce('20') // restTime
+        .mockResolvedValueOnce('5'); // preparationTime
 
       const result = await timerStore.getState();
 
@@ -235,12 +294,13 @@ describe('TimerStore', () => {
         reps: 3,
         workTime: 40,
         restTime: 20,
-        preparationTime: 3
+        preparationTime: 5
       });
 
       expect(mockedAsyncStorage.getItem).toHaveBeenCalledWith('timer_reps');
       expect(mockedAsyncStorage.getItem).toHaveBeenCalledWith('timer_work_time');
       expect(mockedAsyncStorage.getItem).toHaveBeenCalledWith('timer_rest_time');
+      expect(mockedAsyncStorage.getItem).toHaveBeenCalledWith('timer_preparation_time');
     });
 
     test('should handle errors when retrieving state', async () => {

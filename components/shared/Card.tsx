@@ -2,7 +2,7 @@ import styled from '@emotion/native';
 import React, { useCallback } from 'react';
 import { TouchableOpacity } from 'react-native';
 
-interface CardProps {
+export interface CardProps {
   children: React.ReactNode;
   backgroundColor: CardBackgroundColor;
   testID?: string;

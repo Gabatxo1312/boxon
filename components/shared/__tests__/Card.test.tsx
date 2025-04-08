@@ -3,14 +3,16 @@ import React from 'react';
 import { fireEvent } from '@testing-library/react-native';
 
 import { render } from '@/components/testUtils';
-import Card from '@/components/shared/Card';
+import Card, { CardProps } from '@/components/shared/Card';
 import { Text } from 'react-native';
 import { theme } from '@/app/shared/theme';
 
-const renderComponent = ({ backgroundColor, onPress = undefined, content = 'content'} = {}) => {
+type RenderCardProps = Omit<CardProps, 'children'> & { children?: React.ReactNode };
+
+const renderComponent = ({ backgroundColor, onPress, children = 'content'}: RenderCardProps) => {
   const base = render(
     <Card backgroundColor={backgroundColor} onPress={onPress} testID='card'>
-      <Text>{content}</Text>
+      <Text>{children}</Text>
     </Card>
   );
 
@@ -25,7 +27,7 @@ describe('[Component] Card', () => {
   });
 
   test('renders children correctly', () => {
-    const { getByText } = renderComponent({ backgroundColor: 'red', content: 'Test Content'});
+    const { getByText } = renderComponent({ backgroundColor: 'red', children: 'Test Content'});
 
     expect(getByText('Test Content')).toBeTruthy();
   });
@@ -40,8 +42,22 @@ describe('[Component] Card', () => {
   test('does not render as TouchableOpacity when onPress is not provided', () => {
     const { queryByTestId } = renderComponent({ backgroundColor: 'red' });
 
-    // TouchableOpacity ne doit pas exister
+    // TouchableOpacity should not exist
     expect(queryByTestId('card').props.onPress).toBeUndefined();
+  });
+
+  test('handles undefined onPress gracefully when pressed', () => {
+    // Ce test vérifie que le comportement est correct quand onPress est undefined
+    const { getByTestId } = renderComponent({
+      backgroundColor: 'red',
+      onPress: undefined,
+      children: 'Press me safely'
+    });
+
+    // Vérifie qu'aucune erreur n'est levée lors de l'appui
+    expect(() => {
+      fireEvent.press(getByTestId('card'));
+    }).not.toThrow();
   });
 
   test('calls onPress when pressed', () => {
@@ -49,7 +65,7 @@ describe('[Component] Card', () => {
     const { getByTestId } = renderComponent({
       backgroundColor: 'green',
       onPress: onPressMock,
-      content: 'Press me'
+      children: 'Press me'
     });
 
     fireEvent.press(getByTestId('card'));
